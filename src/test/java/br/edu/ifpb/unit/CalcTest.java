@@ -1,11 +1,11 @@
-package br.edu.ifpb;
-import static org.junit.Assert.*;
+package br.edu.ifpb.unit;
+//import static org.junit.Assert.*;
 
-import org.junit.Before;
-import org.junit.Test;
-import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
+import br.edu.ifpb.Calculadora;
 
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class CalcTest {
 

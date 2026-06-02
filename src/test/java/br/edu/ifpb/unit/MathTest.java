@@ -1,7 +1,9 @@
-package br.edu.ifpb;
+package br.edu.ifpb.unit;
 
-import org.junit.Test;
-import static  org.junit.Assert.*;
+import br.edu.ifpb.Math;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class MathTest {
     @Test

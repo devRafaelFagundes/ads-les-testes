@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Produtos</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            width: 700px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,.1);
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            text-align: left;
+            background-color: #f7f7f7;
+        }
+
+        .count {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="page-title">Lista de Produtos</h1>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Preço</th>
+        </tr>
+        </thead>
+
+        <tbody id="product-list">
+        <tr th:each="product : ${products}">
+            <td class="product-name"
+                th:text="${product.name}">
+                Nome
+            </td>
+
+            <td th:text="${#numbers.formatDecimal(product.price,1,2)}">
+                Preço
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p id="product-count" class="count">
+        Total de produtos:
+        <span th:text="${products.size()}">0</span>
+    </p>
+
+</div>
+
+</body>
+</html>

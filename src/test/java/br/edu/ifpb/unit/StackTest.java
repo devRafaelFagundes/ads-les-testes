@@ -1,14 +1,17 @@
-package br.edu.ifpb;
-import org.junit.Before;
-import org.junit.Test;
+package br.edu.ifpb.unit;
+import br.edu.ifpb.EmptyStackException;
+import br.edu.ifpb.Stack;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+
+import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class StackTest {
 
     private Stack<Integer> stack;
-    @Before
+    @BeforeEach
     public void init(){
          this.stack= new Stack<Integer>();
     }
@@ -18,6 +21,32 @@ public class StackTest {
         boolean empty = stack.isEmpty();
         assertTrue(empty);
     }
+    @Test
+    public void testNotEmptyStack() {
+        stack.push(10);
+        assertFalse(stack.isEmpty());
+    }
+
+    @Test
+    public void testSizeStack() {
+        stack.push(10);
+        stack.push(20);
+        stack.push(30);
+        int size = stack.size();
+        int expected = 3;
+        assertEquals(expected,size);
+    }
+    @Test
+    public void testPushPopStack() {
+        stack.push(10);
+        stack.push(20);
+        stack.push(30);
+        int result = stack.pop();
+        result = stack.pop();
+        int expected = 20;
+        assertEquals(expected,result);
+    }
+
     @Test
     public void testEmptyStackdepoisDeInserir() {
         stack.push(10);
@@ -53,15 +82,14 @@ public class StackTest {
         assertEquals(expected, result);
     }
 
-    @Test(expected = EmptyStackException.class)
+    @Test
     public void testRemoverSemValores() {
-        Integer pop = stack.pop();
-        int result = stack.size();
-        int expected = 0;
-        assertEquals(expected, result);
+        assertThrows(EmptyStackException.class, () -> {
+            Integer pop = stack.pop();
+        });
     }
 
-    @Test//(expected = EmptyStackException.class)
+    @Test
     public void testRemoverComValores() {
         stack.push(1);
         Integer pop = stack.pop();
@@ -69,5 +97,4 @@ public class StackTest {
         int expected = 0;
         assertEquals(expected, result);
     }
-
 }
