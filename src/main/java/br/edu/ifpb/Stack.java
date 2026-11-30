@@ -1,11 +1,20 @@
 package br.edu.ifpb;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Stack<T> {
-    private ArrayList<T> elements = new ArrayList<T>();
+    private List<T> elements = new java.util.LinkedList<T>();
     private int size = 0;
     public int size() {
+        return size;
+    }
+    public int sizes() {
+        if(size>10){
+        }
+        if(elements==null){
+        }else{
+        }
         return size;
     }
     public boolean isEmpty() {

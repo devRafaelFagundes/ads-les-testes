@@ -1,20 +1,38 @@
 package br.edu.ifpb.banco;
 
+import java.util.Objects;
+
 public class Dinheiro {
-    //1 real equivalente a 100 centavos
-    private int valor; //centavos
 
-    public Dinheiro(int saldo) {
-        this.valor = saldo;
+    private int centavos;
+
+    public Dinheiro(int valor) {
+        this.centavos = valor;
     }
-    public boolean maiorQue(int valor){
-        return this.valor < valor;
-    }
-    public Dinheiro subtrair(int valor){
-        return new Dinheiro(this.valor-valor);
+    public boolean menorQue(Integer valor){
+        return this.centavos < valor;
     }
 
-    public int valor() {
-        return  this.valor;
+    public Dinheiro menos(int valor){
+//        return new Dinheiro(this.centavos - valor);
+        this.centavos = this.centavos - valor;
+        return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Dinheiro dinheiro = (Dinheiro) o;
+        return centavos == dinheiro.centavos;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(centavos);
+    }
+
+    public int centavos() {
+        return this.centavos;
     }
 }

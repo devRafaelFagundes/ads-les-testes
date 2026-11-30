@@ -13,6 +13,7 @@ public class HomeController {
     @GetMapping("/home")
     public String home(Model model) {
         List<Product> products = List.of(
+//                new Product("TV", 2500.0),
                 new Product("Notebook", 2500.0)
         );
         model.addAttribute("products", products);

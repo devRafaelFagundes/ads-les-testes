@@ -15,7 +15,7 @@ public class ProductBackendIntegrationTest {
     private int port;
 
     @Test
-    void shouldCreateProductThroughApi() {
+    void devecriarProdutoAtravesAPI() {
         RestAssured.port = port;
         String body = "{ \"name\": \"Monitor\", \"price\": 1200.0 }";
         given().contentType("application/json")

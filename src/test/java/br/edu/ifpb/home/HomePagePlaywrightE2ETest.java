@@ -33,7 +33,8 @@ public class HomePagePlaywrightE2ETest {
         Locator products = page.locator("#product-list tr");
 
         assertEquals(1, products.count());
-        assertEquals("Notebook",page.locator(".product-name").first().textContent());
+        assertEquals("Notebook",
+                page.locator(".product-name").first().textContent());
     }
 
     @BeforeAll
