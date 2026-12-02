@@ -1,0 +1,4 @@
+Relatório
+Equipe: Allan Rick, Rafael Fagundes e Pedro Rennan
+
+O desenvolvimento deste trabalho prático foi uma excelente oportunidade para colocar em prática toda a pirâmide de testes em uma aplicação real de gerenciamento de tarefas feita com Spring Boot. Dividimos as responsabilidades entre a equipe de forma bem organizada para estruturar e implementar os testes unitários da camada de serviço (TaskServiceTest), cinco testes de integração (TaskIntegrationTest) e cinco testes de sistema ponta a ponta (TaskSystemE2ETest). Trabalhar nessa sequência nos ajudou a enxergar claramente o papel de cada camada, saindo da validação isolada das regras de negócio para testar como o controlador, o serviço e o banco em memória se comunicam via MockMvc, até finalmente simular o comportamento real de um usuário clicando e preenchendo formulários no navegador com o Playwright.
